@@ -11,30 +11,20 @@
  */
 class Solution {
 public:
-    int sum=INT_MIN ;
-    int dfs(TreeNode* root)
+    int ans = INT_MIN;
+    int maxPath(TreeNode *root)
     {
-        if(root==nullptr)
+        if(root == NULL)
         {
             return 0;
         }
-
-        int leftmax = dfs(root->left);
-        int rightmax = dfs(root->right);
-        leftmax = max(leftmax,0);
-        rightmax = max(rightmax, 0);
-
-        sum = max(sum , leftmax + rightmax + root->val);
-
-        return root->val + max(leftmax, rightmax);
+        int l = max(0, maxPath(root->left));
+        int r = max(0, maxPath(root->right));
+        ans = max(ans, l + root->val + r);
+        return root-> val + max(l,r);
     }
     int maxPathSum(TreeNode* root) {
-        if(root == nullptr)
-        {
-            return 0;
-        }
-
-        dfs(root);
-        return sum;
+        maxPath(root);
+        return ans;
     }
 };
